@@ -1,0 +1,564 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyEasy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .title {
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .tab.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .upload-section {
+            margin-bottom: 20px;
+        }
+
+        .upload-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .file-input-wrapper {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .choose-file-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        .file-name {
+            color: #888;
+            font-size: 14px;
+            flex-grow: 1;
+        }
+
+        .file-size {
+            color: #666;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .supported-formats {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .format-section {
+            margin-bottom: 20px;
+        }
+
+        .format-section h3 {
+            margin-bottom: 10px;
+        }
+
+        .format-dropdown {
+            width: 100%;
+            padding: 10px;
+            background-color: #1a1a1a;
+            color: white;
+            border: 1px solid #333;
+            border-radius: 4px;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            position: relative;
+        }
+
+        .format-dropdown:focus {
+            outline: none;
+            border-color: #444;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #2a2a2a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 14px;
+        }
+
+        .generate-btn:hover:not(:disabled) {
+            background-color: #333;
+        }
+
+        .generate-btn:disabled {
+            background-color: #1a1a1a;
+            cursor: not-allowed;
+            color: #666;
+        }
+
+        .pro-tip {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 20px;
+        }
+
+        .result-section {
+            display: none;
+            white-space: pre-wrap;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .success-message {
+            color: #4CAF50;
+            margin-top: 10px;
+            display: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z'/></svg>" alt="Book icon">
+        <h1>StudyEasy</h1>
+    </div>
+
+    <div class="container">
+        <h2 class="title">StudyEasy</h2>
+        <p class="subtitle">Upload your study material and get AI-generated summaries</p>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('upload')">Upload</div>
+            <div class="tab" onclick="switchTab('results')">Results</div>
+        </div>
+
+        <div class="upload-section">
+            <label class="upload-label">Upload Document</label>
+            <div class="file-input-wrapper">
+                <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt,.mp3,.wav" style="display: none">
+                <button class="choose-file-btn" onclick="document.getElementById('fileInput').click()">Choose File</button>
+                <span class="file-name" id="fileName">No file chosen</span>
+                <span class="file-size" id="fileSize"></span>
+            </div>
+            <div class="supported-formats">Supported formats: PDF, Word, Text, or Audio files (Max size: 30MB)</div>
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+
+        <div class="format-section">
+            <h3>Summary Format</h3>
+            <select class="format-dropdown">
+                <option value="bullets">Bullet Points</option>
+                <option value="paragraphs">Paragraphs</option>
+                <option value="detailed">Detailed Analysis</option>
+            </select>
+        </div>
+
+        <button class="generate-btn" onclick="generateSummary()" disabled>Generate Summary</button>
+
+        <div class="pro-tip">Pro tip: For better results, ensure your files are clear and well-formatted.</div>
+
+        <div class="result-section"></div>
+        <div class="success-message">Success! Your file has been processed successfully.</div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const errorMessage = document.getElementById('errorMessage');
+        const generateBtn = document.querySelector('.generate-btn');
+        const resultSection = document.querySelector('.result-section');
+        const successMessage = document.querySelector('.success-message');
+
+        // Maximum file size: 30MB in bytes
+        const MAX_FILE_SIZE = 30 * 1024 * 1024;
+
+        // Format file size to human-readable format
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Handle file selection
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            errorMessage.style.display = 'none';
+            generateBtn.disabled = true;
+
+            if (file) {
+                fileName.textContent = file.name;
+                fileSize.textContent = formatFileSize(file.size);
+
+                if (file.size > MAX_FILE_SIZE) {
+                    errorMessage.textContent = `File size exceeds 30MB limit. Current size: ${formatFileSize(file.size)}`;
+                    errorMessage.style.display = 'block';
+                    generateBtn.disabled = true;
+                } else {
+                    generateBtn.disabled = false;
+                }
+            } else {
+                fileName.textContent = 'No file chosen';
+                fileSize.textContent = '';
+            }
+        });
+
+        // Handle tab switching
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            const clickedTab = Array.from(tabs).find(tab => 
+                tab.textContent.toLowerCase().includes(tabName)
+            );
+            if (clickedTab) clickedTab.classList.add('active');
+
+            if (tabName === 'results') {
+                resultSection.style.display = 'block';
+            } else {
+                resultSection.style.display = 'none';
+            }
+        }
+
+        // Generate summary with file size validation
+        // Update the generateSummary function in your HTML file
+async function generateSummary() {
+    const file = fileInput.files[0];
+    if (!file) {
+        alert('Please select a file first.');
+        return;
+    }
+
+    if (file.size > MAX_FILE_SIZE) {
+        errorMessage.textContent = `File size exceeds 30MB limit. Current size: ${formatFileSize(file.size)}`;
+        errorMessage.style.display = 'block';
+        return;
+    }
+
+    const allowedTypes = [
+        'application/pdf',
+        'application/msword',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'text/plain',
+        'audio/mpeg',
+        'audio/wav'
+    ];
+    
+    if (!allowedTypes.includes(file.type)) {
+        alert('Invalid file type. Please upload a PDF, Word, Text, or Audio file.');
+        return;
+    }
+
+    generateBtn.disabled = true;
+    generateBtn.textContent = 'Processing...';
+    successMessage.style.display = 'none';
+
+    try {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('format', document.querySelector('.format-dropdown').value);
+
+        // Use relative path for API endpoint
+        const response = await fetch('/api/process', {
+            method: 'POST',
+            body: formData
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        const format = document.querySelector('.format-dropdown').value;
+        
+        resultSection.style.display = 'block';
+
+        if (format === 'bullets') {
+            const bulletPoints = data.summary.split('\n').map(line => `<li>${line}</li>`).join('');
+            resultSection.innerHTML = `<ul style="list-style-type: disc; padding-left: 20px;">${bulletPoints}</ul>`;
+        } else {
+            resultSection.innerHTML = `<pre style="white-space: pre-wrap; font-family: Arial, sans-serif;">${data.summary}</pre>`;
+        }
+
+        successMessage.style.display = 'block';
+        switchTab('results');
+    } catch (error) {
+        console.error('Error:', error);
+        alert(`Error processing file: ${error.message}`);
+    } finally {
+        generateBtn.disabled = false;
+        generateBtn.textContent = 'Generate Summary';
+    }
+}
+    </script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyEasy</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background-color: #1a1a1a; color: #ffffff; min-height: 100vh; padding: 20px; }
+    .header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .header img { width: 24px; height: 24px; }
+    .container { max-width: 800px; margin: 0 auto; background-color: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 8px; }
+    .title { margin-bottom: 5px; }
+    .subtitle { color: #888; margin-bottom: 20px; }
+    .tabs { display: flex; margin-bottom: 20px; background-color: rgba(0, 0, 0, 0.3); border-radius: 4px; overflow: hidden; }
+    .tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; transition: background-color 0.3s; }
+    .tab.active { background-color: rgba(255, 255, 255, 0.1); }
+    .upload-section { margin-bottom: 20px; }
+    .upload-label { display: block; margin-bottom: 10px; font-weight: bold; }
+    .file-input-wrapper { background-color: #1a1a1a; border: 1px solid #333; border-radius: 4px; padding: 10px; display: flex; align-items: center; margin-bottom: 10px; }
+    .choose-file-btn { background: none; border: none; color: white; cursor: pointer; margin-right: 10px; font-size: 14px; }
+    .file-name { color: #888; font-size: 14px; flex-grow: 1; }
+    .file-size { color: #666; font-size: 12px; margin-left: 10px; }
+    .supported-formats { color: #666; font-size: 0.9em; margin-bottom: 20px; }
+    .error-message { color: #ff4444; font-size: 0.9em; margin-top: 5px; display: none; }
+    .format-section { margin-bottom: 20px; }
+    .format-section h3 { margin-bottom: 10px; }
+    .format-dropdown { width: 100%; padding: 10px; background-color: #1a1a1a; color: white; border: 1px solid #333; border-radius: 4px; cursor: pointer; appearance: none; }
+    .format-dropdown:focus { outline: none; border-color: #444; }
+    .generate-btn { width: 100%; padding: 12px; background-color: #2a2a2a; color: white; border: none; border-radius: 4px; cursor: pointer; transition: background-color 0.3s; font-size: 14px; }
+    .generate-btn:hover:not(:disabled) { background-color: #333; }
+    .generate-btn:disabled { background-color: #1a1a1a; cursor: not-allowed; color: #666; }
+    .pro-tip { color: #666; font-size: 0.9em; margin-top: 20px; }
+    .result-section { display: none; white-space: pre-wrap; background-color: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 4px; margin-top: 20px; }
+    .success-message { color: #4CAF50; margin-top: 10px; display: none; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z'/></svg>" alt="Book icon" />
+    <h1>StudyEasy</h1>
+  </div>
+
+  <div class="container">
+    <h2 class="title">StudyEasy</h2>
+    <p class="subtitle">Upload your study material and get AI-generated summaries</p>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('upload')">Upload</div>
+      <div class="tab" onclick="switchTab('results')">Results</div>
+    </div>
+
+    <div class="upload-section">
+      <label class="upload-label">Upload Document</label>
+      <div class="file-input-wrapper">
+        <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt,.mp3,.wav" style="display: none" />
+        <button class="choose-file-btn" onclick="document.getElementById('fileInput').click()">Choose File</button>
+        <span class="file-name" id="fileName">No file chosen</span>
+        <span class="file-size" id="fileSize"></span>
+      </div>
+      <div class="supported-formats">Supported formats: PDF, Word, Text, or Audio files (Max size: 30MB)</div>
+      <div class="error-message" id="errorMessage"></div>
+    </div>
+
+    <div class="format-section">
+      <h3>Summary Format</h3>
+      <select class="format-dropdown" name="format" id="formatSelect">
+        <option value="bullets">Bullet Points</option>
+        <option value="paragraphs">Paragraphs</option>
+        <option value="detailed">Detailed Analysis</option>
+      </select>
+    </div>
+
+    <button class="generate-btn" onclick="generateSummary()" disabled>Generate Summary</button>
+
+    <div class="pro-tip">Pro tip: For better results, ensure your files are clear and well-formatted.</div>
+
+    <div class="result-section"></div>
+    <div class="success-message">Success! Your file has been processed successfully.</div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const fileName = document.getElementById('fileName');
+    const fileSize = document.getElementById('fileSize');
+    const errorMessage = document.getElementById('errorMessage');
+    const generateBtn = document.querySelector('.generate-btn');
+    const resultSection = document.querySelector('.result-section');
+    const successMessage = document.querySelector('.success-message');
+    const formatSelect = document.getElementById('formatSelect');
+
+    const MAX_FILE_SIZE = 30 * 1024 * 1024;
+
+    function formatFileSize(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    fileInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      errorMessage.style.display = 'none';
+      generateBtn.disabled = true;
+
+      if (file) {
+        fileName.textContent = file.name;
+        fileSize.textContent = formatFileSize(file.size);
+
+        if (file.size > MAX_FILE_SIZE) {
+          errorMessage.textContent = `File size exceeds 30MB limit. Current size: ${formatFileSize(file.size)}`;
+          errorMessage.style.display = 'block';
+          generateBtn.disabled = true;
+        } else {
+          generateBtn.disabled = false;
+        }
+      } else {
+        fileName.textContent = 'No file chosen';
+        fileSize.textContent = '';
+      }
+    });
+
+    function switchTab(tabName) {
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      const clickedTab = Array.from(tabs).find(tab => tab.textContent.toLowerCase().includes(tabName));
+      if (clickedTab) clickedTab.classList.add('active');
+      resultSection.style.display = tabName === 'results' ? 'block' : 'none';
+    }
+
+    async function generateSummary() {
+      const file = fileInput.files[0];
+      if (!file) return alert('Please select a file first.');
+      if (file.size > MAX_FILE_SIZE) {
+        errorMessage.textContent = `File size exceeds 30MB limit. Current size: ${formatFileSize(file.size)}`;
+        errorMessage.style.display = 'block';
+        return;
+      }
+
+      const allowedTypes = [
+        'application/pdf', 'application/msword',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'text/plain', 'audio/mpeg', 'audio/wav'
+      ];
+      if (!allowedTypes.includes(file.type)) return alert('Invalid file type. Please upload a PDF, Word, Text, or Audio file.');
+
+      generateBtn.disabled = true;
+      generateBtn.textContent = 'Processing...';
+      successMessage.style.display = 'none';
+
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('format', formatSelect.value);
+
+        const response = await fetch('/api/process', {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+        const data = await response.json();
+        const format = formatSelect.value;
+
+        resultSection.style.display = 'block';
+
+        if (format === 'bullets') {
+          const bulletPoints = data.summary.split('\n').map(line => `<li>${line}</li>`).join('');
+          resultSection.innerHTML = `<ul style="list-style-type: disc; padding-left: 20px;">${bulletPoints}</ul>`;
+        } else {
+          resultSection.innerHTML = `<pre style="white-space: pre-wrap; font-family: Arial, sans-serif;">${data.summary}</pre>`;
+        }
+
+        successMessage.style.display = 'block';
+        switchTab('results');
+      } catch (error) {
+        console.error('Error:', error);
+        alert(`Error processing file: ${error.message}`);
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.textContent = 'Generate Summary';
+      }
+    }
+  </script>
+</body>
+</html>
